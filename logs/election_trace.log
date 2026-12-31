@@ -1,0 +1,24 @@
+10:14:55.440 [SYSTEM] Cluster started (P1:5001, P2:5002, P3:5003, P4:5004, P5:5005). Initial Leader: P5.
+=== SCENARIO 1: LEADER P5 CRASH & AUTOMATED ELECTION ===
+10:14:55.943 [SYSTEM] Active Leader P5 terminated.
+10:14:57.567 [P2] Timeout detected! Initiating Election...
+10:14:57.568 [P2] Send ELECTION -> P3, P4, P5
+10:14:57.571 [P3] Recv ELECTION (from P2) -> Reply OK
+10:14:57.571 [P4] Recv ELECTION (from P2) -> Reply OK
+10:14:57.573 [P3] Send ELECTION -> P4, P5
+10:14:57.574 [P4] Send ELECTION -> P5
+10:14:57.599 [P4] Recv ELECTION (from P3) -> Reply OK
+10:14:58.024 [P1] Timeout detected! Initiating Election...
+10:14:58.025 [P1] Send ELECTION -> P2, P3, P4, P5
+10:14:58.028 [P3] Recv ELECTION (from P1) -> Reply OK
+10:14:58.028 [P2] Recv ELECTION (from P1) -> Reply OK
+10:14:58.028 [P4] Recv ELECTION (from P1) -> Reply OK
+10:14:58.135 [P4] Timeout waiting for P5 -> NEW LEADER!
+10:14:58.136 [P4] Broadcast COORDINATOR victory to P1, P2, P3
+10:14:58.466 [SYSTEM] Convergence=OK | New Leader=P4 | Messages: ELECTION=10, OK=6, COORDINATOR=3 (Total=19)
+=== SCENARIO 2: OLD LEADER P5 RECOVERY (RE-ELECTION) ===
+10:14:58.468 [SYSTEM] Node P5 restarted (rejoining cluster).
+10:14:58.470 [P5] Recovered! Initiating Bully Election...
+10:14:58.470 [P5] Highest node ID in cluster -> NEW LEADER!
+10:14:58.471 [P5] Broadcast COORDINATOR victory to P1, P2, P3, P4
+10:14:58.821 [SYSTEM] Convergence=OK | Reclaimed Leader=P5 | Messages: ELECTION=0, OK=0, COORDINATOR=4 (Total=4)
